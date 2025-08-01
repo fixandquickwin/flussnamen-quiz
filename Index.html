@@ -1,0 +1,85 @@
+<!DOCTYPE html><html>
+<head>
+  <meta charset="utf-8" />
+  <title>Flussnamen-Quiz</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    body { margin: 0; font-family: sans-serif; }
+    #map { height: 100vh; }
+    .quiz-box {
+      background: white;
+      padding: 10px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+    .quiz-box button {
+      display: block;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div id="map"></div>  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>  <script>
+    const map = L.map('map').setView([51.0, 10.0], 6);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    const quizData = [
+      { lat: 51.417, lng: 9.650, frage: "Wie heißt der Fluss nach dem Zusammenfluss von Fulda und Werra?", antworten: ["Weser", "Fulda", "Werra"], korrekt: "Weser", info: "Fulda und Werra vereinigen sich bei Hann. Münden zur Weser." },
+      { lat: 47.583, lng: 8.250, frage: "Wie heißt der Fluss nach dem Zusammenfluss von Aare und Rhein?", antworten: ["Rhein", "Aare", "Aare-Rhein"], korrekt: "Rhein", info: "Obwohl die Aare mehr Wasser führt, behält der Rhein seinen Namen." },
+      { lat: 48.050, lng: 8.200, frage: "Wie heißt der Fluss nach dem Zusammenfluss von Brigach und Breg?", antworten: ["Donau", "Brigach", "Breg"], korrekt: "Donau", info: "Brigach und Breg bringen die Donau zuweg – sagt der Spruch." },
+      { lat: 49.983, lng: 8.267, frage: "Wie heißt der Fluss nach dem Zusammenfluss von Main und Rhein?", antworten: ["Rhein", "Main", "Rhein-Main"], korrekt: "Rhein", info: "Bei Mainz mündet der Main in den Rhein, der seinen Namen behält." },
+      { lat: 48.566, lng: 13.433, frage: "Wie heißt der Fluss nach dem Zusammenfluss von Inn und Donau?", antworten: ["Donau", "Inn", "Inn-Donau"], korrekt: "Donau", info: "Bei Passau fließt der Inn in die Donau, obwohl der Inn mehr Wasser bringt." },
+      { lat: 50.000, lng: 7.900, frage: "Wie heißt der Fluss nach dem Zusammenfluss von Nahe und Rhein?", antworten: ["Rhein", "Nahe", "Nahe-Rhein"], korrekt: "Rhein", info: "Die Nahe mündet in Bingen in den Rhein." },
+      { lat: 49.716, lng: 6.366, frage: "Wie heißt der Fluss nach dem Zusammenfluss von Sauer und Mosel?", antworten: ["Mosel", "Sauer", "Sauer-Mosel"], korrekt: "Mosel", info: "Bei Wasserbillig in Luxemburg fließt die Sauer in die Mosel." },
+      { lat: 48.716, lng: 10.766, frage: "Wie heißt der Fluss nach dem Zusammenfluss von Lech und Donau?", antworten: ["Donau", "Lech", "Lech-Donau"], korrekt: "Donau", info: "Der Lech mündet bei Donauwörth in die Donau." },
+      { lat: 50.845, lng: 12.920, frage: "Wie heißt der Fluss nach dem Zusammenfluss von Zwickauer und Freiberger Mulde?", antworten: ["Mulde", "Freiberger Mulde", "Zwickauer Mulde"], korrekt: "Mulde", info: "Bei Sermuth vereinigen sich die Zwickauer und Freiberger Mulde zur Mulde." },
+      { lat: 51.759, lng: 11.474, frage: "Wie heißt der Fluss nach dem Zusammenfluss von Wipper und Saale?", antworten: ["Saale", "Wipper", "Saale-Wipper"], korrekt: "Saale", info: "Die Wipper mündet bei Bernburg in die Saale." },
+      { lat: 53.115, lng: 11.475, frage: "Wie heißt der Fluss nach dem Zusammenfluss von Havel und Elbe?", antworten: ["Elbe", "Havel", "Elbe-Havel"], korrekt: "Elbe", info: "Bei Havelberg mündet die Havel in die Elbe." },
+      { lat: 51.431, lng: 13.157, frage: "Wie heißt der Fluss nach dem Zusammenfluss von Schwarzer Elster und Elbe?", antworten: ["Elbe", "Schwarze Elster", "Elster-Elbe"], korrekt: "Elbe", info: "Die Schwarze Elster mündet bei Elster (Elbe) in die Elbe." },
+      { lat: 49.942, lng: 8.951, frage: "Wie heißt der Fluss nach dem Zusammenfluss von Kinzig und Main?", antworten: ["Main", "Kinzig", "Kinzig-Main"], korrekt: "Main", info: "Die Kinzig mündet bei Hanau in den Main." },
+      { lat: 48.774, lng: 9.177, frage: "Wie heißt der Fluss nach dem Zusammenfluss von Neckar und Rems?", antworten: ["Neckar", "Rems", "Neckar-Rems"], korrekt: "Neckar", info: "Die Rems mündet bei Remseck in den Neckar." },
+      { lat: 49.282, lng: 9.221, frage: "Wie heißt der Fluss nach dem Zusammenfluss von Kocher und Jagst?", antworten: ["Neckar", "Kocher", "Jagst"], korrekt: "Neckar", info: "Sowohl Kocher als auch Jagst münden in den Neckar, bei Bad Friedrichshall." },
+      { lat: 49.797, lng: 6.505, frage: "Wie heißt der Fluss nach dem Zusammenfluss von Prüm und Sauer?", antworten: ["Sauer", "Prüm", "Prüm-Sauer"], korrekt: "Sauer", info: "Die Prüm mündet in die Sauer bei Minden (Eifel)." },
+      { lat: 50.312, lng: 6.549, frage: "Wie heißt der Fluss nach dem Zusammenfluss von Kyll und Mosel?", antworten: ["Mosel", "Kyll", "Kyll-Mosel"], korrekt: "Mosel", info: "Die Kyll mündet bei Ehrang (Trier) in die Mosel." },
+      { lat: 50.237, lng: 7.610, frage: "Wie heißt der Fluss nach dem Zusammenfluss von Lahn und Rhein?", antworten: ["Rhein", "Lahn", "Rhein-Lahn"], korrekt: "Rhein", info: "Die Lahn mündet bei Lahnstein in den Rhein." },
+      { lat: 50.141, lng: 7.180, frage: "Wie heißt der Fluss nach dem Zusammenfluss von Ahr und Rhein?", antworten: ["Rhein", "Ahr", "Ahr-Rhein"], korrekt: "Rhein", info: "Die Ahr mündet bei Sinzig in den Rhein." },
+      { lat: 49.240, lng: 6.995, frage: "Wie heißt der Fluss nach dem Zusammenfluss von Blies und Saar?", antworten: ["Saar", "Blies", "Blies-Saar"], korrekt: "Saar", info: "Die Blies mündet bei Saargemünd (Frankreich) in die Saar." },
+      { lat: 49.487, lng: 6.611, frage: "Wie heißt der Fluss nach dem Zusammenfluss von Saar und Mosel?", antworten: ["Mosel", "Saar", "Saar-Mosel"], korrekt: "Mosel", info: "Die Saar mündet bei Konz in die Mosel." },
+      { lat: 50.755, lng: 6.100, frage: "Wie heißt der Fluss nach dem Zusammenfluss von Inde und Rur?", antworten: ["Rur", "Inde", "Inde-Rur"], korrekt: "Rur", info: "Die Inde mündet bei Jülich in die Rur." },
+      { lat: 50.579, lng: 6.096, frage: "Wie heißt der Fluss nach dem Zusammenfluss von Urft und Rur?", antworten: ["Rur", "Urft", "Urft-Rur"], korrekt: "Rur", info: "Die Urft mündet bei Zerkall in die Rur." },
+      { lat: 49.999, lng: 8.243, frage: "Wie heißt der Fluss nach dem Zusammenfluss von Selz und Rhein?", antworten: ["Rhein", "Selz", "Selz-Rhein"], korrekt: "Rhein", info: "Die Selz mündet bei Ingelheim in den Rhein." },
+      { lat: 52.131, lng: 13.496, frage: "Wie heißt der Fluss nach dem Zusammenfluss von Dahme und Spree?", antworten: ["Spree", "Dahme", "Dahme-Spree"], korrekt: "Spree", info: "Die Dahme mündet bei Köpenick in die Spree." },
+      { lat: 53.537, lng: 9.994, frage: "Wie heißt der Fluss nach dem Zusammenfluss von Alster und Elbe?", antworten: ["Elbe", "Alster", "Alster-Elbe"], korrekt: "Elbe", info: "Die Alster mündet bei Hamburg in die Elbe." },
+      { lat: 53.075, lng: 8.800, frage: "Wie heißt der Fluss nach dem Zusammenfluss von Wümme und Weser?", antworten: ["Weser", "Wümme", "Wümme-Weser"], korrekt: "Weser", info: "Die Wümme mündet bei Bremen in die Weser." }
+    ];
+
+    quizData.forEach(item => {
+      const marker = L.marker([item.lat, item.lng]).addTo(map);
+      marker.on('click', () => {
+        const box = document.createElement('div');
+        box.className = 'quiz-box';
+        const frage = document.createElement('p');
+        frage.textContent = item.frage;
+        box.appendChild(frage);
+
+        item.antworten.forEach(antwort => {
+          const btn = document.createElement('button');
+          btn.textContent = antwort;
+          btn.onclick = () => {
+            alert((antwort === item.korrekt ? '✅ Richtig!' : '❌ Falsch!') + '\n' + item.info);
+          };
+          box.appendChild(btn);
+        });
+
+        L.popup()
+          .setLatLng([item.lat, item.lng])
+          .setContent(box)
+          .openOn(map);
+      });
+    });
+  </script></body>
+</html>
